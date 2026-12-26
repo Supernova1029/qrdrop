@@ -1,5 +1,9 @@
 # qrdrop
 
+[![CI](https://github.com/Supernova1029/qrdrop/actions/workflows/ci.yml/badge.svg)](https://github.com/Supernova1029/qrdrop/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/Supernova1029/qrdrop)](https://github.com/Supernova1029/qrdrop/releases/latest)
+[![MIT license](https://img.shields.io/github/license/Supernova1029/qrdrop)](LICENSE)
+
 Send files between your computer and your phone by scanning a QR code. No app, no account, no cloud: the files go straight over your own Wi-Fi.
 
 ```
@@ -19,7 +23,11 @@ $ qrdrop holiday.mp4
   Sent      holiday.mp4 (200.0 MB) to 192.168.1.14 in 9.8 s
 ```
 
-The phone only needs a camera and a browser, so it works with both Android and iPhone.
+The phone only needs a camera and a browser, so it is made to work with both Android and iPhone. This is what it shows:
+
+| Getting files from the computer | Sending files to the computer |
+|---|---|
+| <img src="docs/send.png" width="300" alt="A list of files with a download button for each, and one to download all as a zip"> | <img src="docs/receive.png" width="300" alt="A button to choose files, and two files marked as sent"> |
 
 ## Install
 
@@ -71,6 +79,10 @@ Qrdrop is a small web server that lives only while it runs. It is written in Go 
 go test ./...
 go build
 ```
+
+## Contributing
+
+Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
