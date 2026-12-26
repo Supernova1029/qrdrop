@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lempar</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; --bg: #f4f5f1; --card: #fff; --text: #1c211d; --dim: #5d665f; --line: #d9ddd5; --accent: #14653f; --on: #fff; --bad: #a52a1a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141815; --card: #1e2420; --text: #e9eee9; --dim: #9ba69d; --line: #343c36; --accent: #7fd6a4; --on: #0d2016; --bad: #ff9c8a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 34rem; padding: 2rem 1rem; background: var(--bg); color: var(--text); font: 1rem/1.45 system-ui, sans-serif; }
+  h1 { margin: 0 0 1.25rem; font-size: 1.5rem; }
+  ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+  li { margin-bottom: .6rem; background: var(--card); border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; }
+  .row { display: flex; align-items: center; gap: 1rem; padding: .9rem 1rem; color: inherit; text-decoration: none; }
+  .name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+  .name small { display: block; color: var(--dim); font-weight: 400; }
+  .get { color: var(--accent); font-weight: 600; }
+  .big { display: block; padding: 1.1rem; border-radius: .75rem; background: var(--accent); color: var(--on); text-align: center; font-weight: 600; text-decoration: none; cursor: pointer; }
+  a:focus-visible, input:focus-visible + .big { outline: 3px solid var(--text); outline-offset: 2px; }
+  input { position: absolute; opacity: 0; pointer-events: none; }
+  progress { display: block; width: 100%; height: 4px; border: 0; appearance: none; background: var(--line); accent-color: var(--accent); }
+  progress::-webkit-progress-bar { background: var(--line); }
+  progress::-webkit-progress-value { background: var(--accent); }
+  progress::-moz-progress-bar { background: var(--accent); }
+  .bad { color: var(--bad) !important; }
+</style>
+</head>
+<body>
+{{if .Receive}}
+<h1>Send files to the computer</h1>
+<input type="file" id="pick" multiple>
+<label class="big" for="pick">Choose files</label>
+<ul id="list" aria-live="polite"></ul>
+<noscript><p>Sending files needs JavaScript.</p></noscript>
+<script>
+  const pick = document.getElementById('pick'), list = document.getElementById('list');
+  let queue = Promise.resolve(), waiting = 0;
+
+  function size(n) {
+    if (n < 1000) return n + ' B';
+    for (const unit of ['KB', 'MB', 'GB']) { n /= 1000; if (n < 999.95) return n.toFixed(1) + ' ' + unit; }
+    return (n / 1000).toFixed(1) + ' TB';
+  }
+
+  function send(file, status, bar) {
+    return new Promise(done => {
+      const xhr = new XMLHttpRequest();
+      const finish = (text, bad) => { status.textContent = text; status.classList.toggle('bad', bad); bar.remove(); waiting--; done(); };
+      xhr.upload.onprogress = e => {
+        bar.value = e.total ? e.loaded / e.total : 1;
+        status.textContent = size(e.loaded) + ' of ' + size(file.size);
+      };
+      xhr.onload = () => xhr.status === 204 ? finish(size(file.size) + ', sent', false) : finish('Not sent. ' + xhr.responseText, true);
+      xhr.onerror = () => finish('Not sent. The connection was lost.', true);
+      xhr.open('POST', 'upload?name=' + encodeURIComponent(file.name));
+      xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+      xhr.send(file);
+    });
+  }
+
+  pick.onchange = () => {
+    for (const file of pick.files) {
+      const li = document.createElement('li'), row = document.createElement('div'), name = document.createElement('div');
+      const status = document.createElement('small'), bar = document.createElement('progress');
+      row.className = 'row'; name.className = 'name'; bar.value = 0;
+      status.textContent = size(file.size) + ', waiting';
+      name.append(file.name, status); row.append(name); li.append(row, bar); list.append(li);
+      waiting++;
+      queue = queue.then(() => send(file, status, bar));
+    }
+    pick.value = '';
+  };
+  addEventListener('beforeunload', e => { if (waiting) e.preventDefault(); });
+</script>
+{{else}}
+<h1>Files from the computer</h1>
+{{if gt (len .Items) 1}}<a class="big" href="all">Download all as a zip</a>{{end}}
+<ul>
+{{range $i, $it := .Items}}
+  <li><a class="row" href="get/{{$i}}"><span class="name">{{$it.Name}}<small>{{$it.SizeText}}</small></span><span class="get">Download</span></a></li>
+{{end}}
+</ul>
+{{end}}
+</body>
+</html>
