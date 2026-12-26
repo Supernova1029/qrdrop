@@ -1,4 +1,4 @@
-// Lempar sends files between a computer and a phone over the local network.
+// Qrdrop sends files between a computer and a phone over the local network.
 package main
 
 import (
@@ -20,10 +20,10 @@ import (
 
 var version = "dev" // set by the release build
 
-const usage = `lempar sends files between this computer and a phone on the same Wi-Fi.
+const usage = `qrdrop sends files between this computer and a phone on the same Wi-Fi.
 
-  lempar <file or folder>...   send to the phone
-  lempar -r [folder]           receive from the phone (into this folder by default)
+  qrdrop <file or folder>...   send to the phone
+  qrdrop -r [folder]           receive from the phone (into this folder by default)
 
 Options, before the files:
   -ip <address>   use this address of the computer instead of guessing
@@ -33,13 +33,13 @@ Options, before the files:
 
 func main() {
 	if err := run(os.Args[1:]); err != nil {
-		fmt.Fprintln(os.Stderr, "lempar:", err)
+		fmt.Fprintln(os.Stderr, "qrdrop:", err)
 		os.Exit(1)
 	}
 }
 
 func run(args []string) error {
-	flags := flag.NewFlagSet("lempar", flag.ContinueOnError)
+	flags := flag.NewFlagSet("qrdrop", flag.ContinueOnError)
 	flags.SetOutput(io.Discard)
 	receive := flags.Bool("r", false, "")
 	ip := flags.String("ip", "", "")
@@ -49,10 +49,10 @@ func run(args []string) error {
 		fmt.Print(usage)
 		return nil
 	} else if err != nil {
-		return fmt.Errorf("%w (see lempar -h)", err)
+		return fmt.Errorf("%w (see qrdrop -h)", err)
 	}
 	if *showVersion {
-		fmt.Println("lempar", version)
+		fmt.Println("qrdrop", version)
 		return nil
 	}
 

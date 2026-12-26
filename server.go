@@ -108,7 +108,7 @@ func (s *server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case rest == "upload" && r.Method == http.MethodPost && s.dir != "":
 		s.upload(w, r)
 	case rest == "all" && isGet && len(s.items) > 1:
-		s.sendZip(w, r, "lempar.zip", s.items)
+		s.sendZip(w, r, "qrdrop.zip", s.items)
 	case strings.HasPrefix(rest, "get/") && isGet:
 		i, err := strconv.Atoi(strings.TrimPrefix(rest, "get/"))
 		if err != nil || i < 0 || i >= len(s.items) {
@@ -242,7 +242,7 @@ func (s *server) upload(w http.ResponseWriter, r *http.Request) {
 // save writes body to a .part file and renames it once it is complete, so a
 // broken upload never looks like a finished one.
 func (s *server) save(name string, body io.Reader) (final string, n int64, err error) {
-	f, err := os.CreateTemp(s.dir, "lempar-*.part")
+	f, err := os.CreateTemp(s.dir, "qrdrop-*.part")
 	if err != nil {
 		return "", 0, err
 	}

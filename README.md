@@ -1,9 +1,9 @@
-# lempar
+# qrdrop
 
-Send files between your computer and your phone by scanning a QR code. No app, no account, no cloud: the files go straight over your own Wi-Fi. *Lempar* is Indonesian for "throw".
+Send files between your computer and your phone by scanning a QR code. No app, no account, no cloud: the files go straight over your own Wi-Fi.
 
 ```
-$ lempar holiday.mp4
+$ qrdrop holiday.mp4
 
   Sending holiday.mp4
 
@@ -23,22 +23,22 @@ The phone only needs a camera and a browser, so it works with both Android and i
 
 ## Install
 
-Download the file for your system from the [latest release](https://github.com/Supernova1029/lempar/releases/latest). It is one program with nothing to install. Rename it to `lempar` (`lempar.exe` on Windows) and put it in a folder on your PATH. On macOS and Linux, run `chmod +x lempar` first.
+Download the file for your system from the [latest release](https://github.com/Supernova1029/qrdrop/releases/latest). It is one program with nothing to install. Rename it to `qrdrop` (`qrdrop.exe` on Windows) and put it in a folder on your PATH. On macOS and Linux, run `chmod +x qrdrop` first.
 
 Or, if you have [Go](https://go.dev) 1.22 or newer:
 
 ```
-go install github.com/Supernova1029/lempar@latest
+go install github.com/Supernova1029/qrdrop@latest
 ```
 
 ## Use it
 
 | Command | What it does |
 |---|---|
-| `lempar photo.jpg` | Sends one file to the phone |
-| `lempar a.pdf b.pdf trip` | Sends several files and folders. Folders arrive as a zip |
-| `lempar -r` | Receives files from the phone into the current folder |
-| `lempar -r Downloads` | Receives them into another folder |
+| `qrdrop photo.jpg` | Sends one file to the phone |
+| `qrdrop a.pdf b.pdf trip` | Sends several files and folders. Folders arrive as a zip |
+| `qrdrop -r` | Receives files from the phone into the current folder |
+| `qrdrop -r Downloads` | Receives them into another folder |
 
 Received files never replace existing ones: a second `photo.jpg` becomes `photo (1).jpg`.
 
@@ -52,8 +52,8 @@ Options go before the file names.
 ## If the page doesn't load
 
 - The phone and the computer have to be on the same network. Guest Wi-Fi often keeps devices apart.
-- Windows asks about the firewall the first time. Allow lempar on the kind of network you are using, private or public.
-- If the computer has several addresses, lempar lists the others. Try one with `-ip`.
+- Windows asks about the firewall the first time. Allow qrdrop on the kind of network you are using, private or public.
+- If the computer has several addresses, qrdrop lists the others. Try one with `-ip`.
 
 ## Is it safe?
 
@@ -65,7 +65,7 @@ Names of received files are cleaned up, so they can't be written outside the fol
 
 ## How it works
 
-Lempar is a small web server that lives only while it runs. It is written in Go with only the standard library, and that includes the QR code encoder, made from scratch in [`qr.go`](qr.go).
+Qrdrop is a small web server that lives only while it runs. It is written in Go with only the standard library, and that includes the QR code encoder, made from scratch in [`qr.go`](qr.go).
 
 ```
 go test ./...
